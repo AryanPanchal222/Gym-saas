@@ -4,7 +4,6 @@ import {
   getRenewals,
   createRenewalOrder,
   getRenewalOrder,
-  markRenewalPaid,
   cancelRenewal,
   getInvoices,
   sendRenewalReminder,
@@ -30,7 +29,6 @@ router.post("/", createRenewalOrder);
 
 router.get("/:renewalId", getRenewalOrder);
 
-router.post("/:renewalId/mark-paid", markRenewalPaid);
 
 router.post("/:renewalId/razorpay/order", createRazorpayOrder);
 
