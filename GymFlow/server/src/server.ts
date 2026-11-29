@@ -3,8 +3,6 @@ import dotenv from "dotenv";
 import express from "express";
 import path from "node:path";
 
-import prisma from "./lib/prisma.js";
-
 import authRoutes from "./routes/auth.routes.js";
 import gymRoutes from "./routes/gym.routes.js";
 import planRoutes from "./routes/plan.routes.js";
@@ -47,26 +45,10 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-/* ================= DATABASE TEST ================= */
-
-app.get("/api/db-test", async (_req, res) => {
-  try {
-    const gyms = await prisma.gym.findMany();
-
-    res.json({
-      success: true,
-      message: "Database connection is working 🚀",
-      gyms,
-    });
-  } catch (error) {
-    console.error("Database error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed",
-    });
-  }
-});
+/*
+ * Do not expose database records through a public diagnostic endpoint.
+ * Use /api/health for a non-sensitive availability check.
+ */
 
 /* ================= AUTH ================= */
 
@@ -141,9 +123,6 @@ app.use(
   operationsRoutes,
 );
 
-
-
-
 /* ================= SERVER ================= */
 
 app.listen(PORT, () => {
@@ -152,4 +131,3 @@ app.listen(PORT, () => {
   );
   startRenewalReminderScheduler();
 });
-
