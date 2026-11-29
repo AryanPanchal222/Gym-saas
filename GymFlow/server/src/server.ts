@@ -125,9 +125,12 @@ app.use(
 
 /* ================= SERVER ================= */
 
-app.listen(PORT, () => {
-  console.log(
-    `GymFlow API running on http://localhost:${PORT}`,
-  );
-  startRenewalReminderScheduler();
-});
+// Vercel invokes the exported Express app as a serverless function.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`GymFlow API running on http://localhost:${PORT}`);
+    startRenewalReminderScheduler();
+  });
+}
+
+export default app;
