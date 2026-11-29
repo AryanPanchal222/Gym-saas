@@ -127,7 +127,9 @@ export async function uploadCustomerLogo(req: Request, res: Response) {
   const id = Number(req.params.userId);
   const customer = await prisma.user.findFirst({ where: { id, role: "OWNER" } });
   if (!customer?.gymId || !req.file) return res.status(400).json({ success: false, message: "A valid customer and image file are required" });
-  const logoUrl = `/uploads/logos/${req.file.filename}`;
+  const logoUrl = req.file.buffer
+    ? `data:${req.file.mimetype};base64,${req.file.buffer.toString("base64")}`
+    : `/uploads/logos/${req.file.filename}`;
   const gym = await prisma.gym.update({ where: { id: customer.gymId }, data: { logoUrl } });
   return res.json({ success: true, logoUrl, gym });
 }
