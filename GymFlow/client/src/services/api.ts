@@ -5,7 +5,8 @@ const API_BASE_URL =
 
 export function getAssetUrl(url: string | null | undefined): string {
   if (!url) return "";
-  return url.startsWith("http") ? url : `${API_BASE_URL}${url}`;
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
+  return `${API_BASE_URL}${url}`;
 }
 
 export function getGymId(): number | null {
